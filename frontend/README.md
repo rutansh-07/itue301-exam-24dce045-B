@@ -1,16 +1,47 @@
-# React + Vite
+# SwiftParcel Courier Booking & Tracking System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Requirements
 
-Currently, two official plugins are available:
+- Node.js and npm
+- MongoDB running locally or a MongoDB Atlas connection string
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Backend setup
 
-## React Compiler
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Set `MONGO_URI`, a private `JWT_SECRET`, and `PORT` in `backend/.env`.
+3. Install dependencies, seed the database, and start the API:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+   ```bash
+   cd backend
+   npm install
+   npm run seed
+   npm start
+   ```
 
-## Expanding the ESLint configuration
+The seed command creates three hubs (one non-operational) and the delivery agent
+`agent@swiftparcel.in` with password `agent123`. The API listens on port `5000`
+by default and allows the React frontend at `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Frontend setup
+
+In another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend uses `http://localhost:5000` by default. Set `VITE_API_URL` in
+`frontend/.env` to override the API base URL.
+
+## API routes
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/hubs`
+- `PATCH /api/v1/hubs/:id` (agent)
+- `POST /api/v1/parcels` (customer)
+- `GET /api/v1/parcels/my` (customer)
+- `PATCH /api/v1/parcels/:id/cancel` (owner)
+- `PATCH /api/v1/parcels/:id/status` (agent)
